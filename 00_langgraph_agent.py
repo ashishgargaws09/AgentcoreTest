@@ -31,6 +31,7 @@ def load_faq_csv(path: str) -> List[Document]:
 docs = load_faq_csv("./lauki_qna.csv")
 emb = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2",
+    model_kwargs={"device": "cpu"},
 )
 splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=0)
 chunks = splitter.split_documents(docs)
