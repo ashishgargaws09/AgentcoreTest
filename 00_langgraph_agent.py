@@ -143,5 +143,5 @@ agent = create_agent(
 )
 
 if __name__ == "__main__":
-    result = agent.invoke({"messages": [("human", "Explain roaming activation.")]})
+    result = agent.invoke({"messages": [("human", "what is your name.")]})
     print(result['messages'][-1].content)
